@@ -1,6 +1,7 @@
 package algorithms;
 
 import models.Process;
+
 import java.util.*;
 
 public class Tier1Queue {

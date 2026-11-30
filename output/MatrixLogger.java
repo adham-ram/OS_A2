@@ -1,6 +1,7 @@
 package output;
 
 import models.Process;
+
 import java.util.*;
 import java.util.function.Function;
 
@@ -21,7 +22,8 @@ public class MatrixLogger {
         return sj.toString();
     }
 
-    // One row per time step. running = null when the CPU is idle.
+    // One row per time step. running = null when the CPU is idle or switching
+    // context.
     public void logStep(int time, Process running,
             List<Process> tier1, List<Process> tier2,
             Function<Process, Integer> tier2PriorityOf) {
@@ -39,19 +41,8 @@ public class MatrixLogger {
         System.out.println("T=" + time + " | " + msg);
     }
 
-    // "P1: Waited from T=3 to T=11 (8 units). Aging: ⌊8/4⌋ = 2. Effective Priority
-    // = 4 − 2 = 2"
-    public void logAging(Process p, int enteredAt, int now, int effective) {
-        int waited = now - enteredAt;
-        int aged = waited / 4;
-        String line = p.getName() + ": Waited from T=" + enteredAt + " to T=" + now
-                + " (" + waited + " units).";
-        if (waited > 0) {
-            line += " Aging: ⌊" + waited + "/4⌋ = " + aged
-                    + ". Effective Priority = " + p.getPriority() + " − " + aged + " = " + effective;
-        } else {
-            line += " Effective Priority = " + effective;
-        }
+    // The line itself is built by Tier3Aging.describe(...)
+    public void logAging(String line) {
         System.out.println(line);
     }
 }

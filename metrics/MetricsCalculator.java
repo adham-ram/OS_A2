@@ -1,7 +1,7 @@
 package metrics;
+
 import models.Process;
 import java.util.List;
-
 
 public class MetricsCalculator {
 
@@ -9,29 +9,30 @@ public class MetricsCalculator {
 
         return p.getFinishTime() - p.getArrival();
     }
-    
-       public static int calculateWaitingTime(Process p) {
+
+    public static int calculateWaitingTime(Process p) {
 
         return calculateTurnaroundTime(p) - p.getBurst();
     }
 
-     public static int calculateResponseTime(Process p) {
+    public static int calculateResponseTime(Process p) {
 
         return p.getStartTime() - p.getArrival();
     }
 
-    public static double calculateAverageWaitingTime(List<Process> processes){
-        if(processes.isEmpty()){
-            return 0;}
+    public static double calculateAverageWaitingTime(List<Process> processes) {
+        if (processes.isEmpty()) {
+            return 0;
+        }
 
         int totalWaitingTime = 0;
-        for(Process p :processes){
-            totalWaitingTime+=calculateWaitingTime(p);
+        for (Process p : processes) {
+            totalWaitingTime += calculateWaitingTime(p);
         }
-        return (double) totalWaitingTime/processes.size();
+        return (double) totalWaitingTime / processes.size();
     }
 
-     public static double calculateAverageTurnaroundTime(List<Process> processes) {
+    public static double calculateAverageTurnaroundTime(List<Process> processes) {
 
         if (processes.isEmpty()) {
             return 0;
@@ -61,16 +62,14 @@ public class MetricsCalculator {
         return (double) totalResponseTime / processes.size();
     }
 
-
     public static void printResults(List<Process> processes) {
 
         System.out.println("\n========== Scheduling Results ==========");
 
         System.out.printf(
-            "%-10s %-10s %-10s %-10s %-10s %-10s%n",
-            "Process", "Arrival", "Finish",
-            "Waiting", "Turnaround", "Response"
-        );
+                "%-10s %-10s %-10s %-10s %-10s %-10s%n",
+                "Process", "Arrival", "Finish",
+                "Waiting", "Turnaround", "Response");
 
         int totalWaiting = 0;
         int totalTurnaround = 0;
@@ -87,33 +86,28 @@ public class MetricsCalculator {
             totalResponse += response;
 
             System.out.printf(
-                "%-10s %-10d %-10d %-10d %-10d %-10d%n",
-                p.getName(),
-                p.getArrival(),
-                p.getFinishTime(),
-                waiting,
-                turnaround,
-                response
-            );
+                    "%-10s %-10d %-10d %-10d %-10d %-10d%n",
+                    p.getName(),
+                    p.getArrival(),
+                    p.getFinishTime(),
+                    waiting,
+                    turnaround,
+                    response);
         }
 
         System.out.println("-----------------------------------------");
 
         System.out.printf(
-            "Average Waiting Time: %.2f%n",
-            calculateAverageWaitingTime(processes)
-        );
+                "Average Waiting Time: %.2f%n",
+                calculateAverageWaitingTime(processes));
 
         System.out.printf(
-            "Average Turnaround Time: %.2f%n",
-            calculateAverageTurnaroundTime(processes)
-        );
+                "Average Turnaround Time: %.2f%n",
+                calculateAverageTurnaroundTime(processes));
 
         System.out.printf(
-            "Average Response Time: %.2f%n",
-            calculateAverageResponseTime(processes)
-        );
+                "Average Response Time: %.2f%n",
+                calculateAverageResponseTime(processes));
     }
-
 
 }
